@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Lato:wght@300;400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 20 33% 98%;
+    --foreground: 340 30% 15%;
+
+    --card: 20 40% 96%;
+    --card-foreground: 340 30% 15%;
+
+    --popover: 20 40% 96%;
+    --popover-foreground: 340 30% 15%;
+
+    --primary: 340 60% 50%;
+    --primary-foreground: 20 33% 98%;
+
+    --secondary: 340 40% 90%;
+    --secondary-foreground: 340 30% 25%;
+
+    --muted: 340 20% 92%;
+    --muted-foreground: 340 15% 50%;
+
+    --accent: 43 80% 60%;
+    --accent-foreground: 340 30% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 340 30% 88%;
+    --input: 340 30% 88%;
+    --ring: 340 60% 50%;
+
+    --radius: 0.75rem;
+
+    --rose-deep: 340 65% 40%;
+    --rose-medium: 340 60% 50%;
+    --rose-light: 340 50% 70%;
+    --blush: 340 40% 90%;
+    --ivory: 40 40% 97%;
+    --gold: 43 80% 55%;
+    --gold-light: 43 70% 75%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 340 30% 8%;
+    --foreground: 20 33% 95%;
+    --card: 340 30% 12%;
+    --card-foreground: 20 33% 95%;
+    --popover: 340 30% 12%;
+    --popover-foreground: 20 33% 95%;
+    --primary: 340 60% 55%;
+    --primary-foreground: 20 33% 98%;
+    --secondary: 340 30% 20%;
+    --secondary-foreground: 20 33% 90%;
+    --muted: 340 20% 18%;
+    --muted-foreground: 340 15% 60%;
+    --accent: 43 80% 55%;
+    --accent-foreground: 340 30% 10%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 340 20% 20%;
+    --input: 340 20% 20%;
+    --ring: 340 60% 55%;
+    --rose-deep: 340 65% 45%;
+    --rose-medium: 340 60% 55%;
+    --rose-light: 340 50% 65%;
+    --blush: 340 30% 25%;
+    --ivory: 40 20% 15%;
+    --gold: 43 80% 55%;
+    --gold-light: 43 60% 40%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Lato', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+/* Falling hearts animation */
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sway {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(30px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px hsl(340 60% 50% / 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 20px hsl(340 60% 50% / 0.8));
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-fall {
+  animation: fall linear forwards;
+}
+
+.animate-sway {
+  animation: sway ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
